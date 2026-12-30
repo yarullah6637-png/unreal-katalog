@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>UN REAL · Güncel Modeller</title>
+  <meta name="description" content="UN REAL güncel modeller kataloğu. Ürünleri seçin, siparişinizi WhatsApp ile gönderin.">
+  <style>
+    :root{color-scheme:light;--bg:#fff;--panel:#fff;--text:#211f2b;--muted:#777486;--line:#e7e4ef;--primary:#6d5dfc;--soft:#efedff;--success:#16845b;--danger:#d94a59;--shadow:0 10px 30px rgba(38,31,70,.08)}
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+    body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+    button,input,select,textarea{font:inherit;color:inherit}
+    button{cursor:pointer}
+    button,a,input,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+    button:active{opacity:.65}
+    .app{max-width:1240px;margin:0 auto;padding:env(safe-area-inset-top) 6px 0}
+    .hero{padding:10px 6px 2px}
+    .brand{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+    .brand b{font-weight:800;letter-spacing:.14em;color:var(--primary);font-size:13px}
+    .brand span{font-size:13px;color:var(--muted)}
+    .hero h1{margin:3px 0 0;font-size:clamp(14px,4.1vw,18px);font-weight:700;line-height:1.35;letter-spacing:-.01em}
+    .tools{position:sticky;top:0;z-index:5;background:#fff;margin:0 -6px 8px;padding:calc(6px + env(safe-area-inset-top)) 0 6px;border-bottom:1px solid transparent;transition:transform .25s ease}
+    .hero + .tools:not(.stuck){padding-top:6px}
+    .tools.hide{transform:translateY(calc(-100% - 4px))}
+    .tools.stuck{border-bottom-color:var(--line)}
+    .tool-row{display:flex;gap:6px;padding:0 10px}
+    .tool-row input{flex:1;min-width:0;border:0;background:#f2f1f6;border-radius:12px;height:44px;padding:0 14px;outline:none;font-size:16px}
+    .tool-row input:focus{box-shadow:0 0 0 2px var(--primary)}
+    .tool-row button{border:0;background:#f2f1f6;border-radius:12px;height:44px;padding:0 13px;font-size:14px;font-weight:700;white-space:nowrap}
+    .tool-row button.on{background:var(--soft);color:var(--primary)}
+    .tool-row #viewToggle{width:44px;padding:0;display:grid;place-items:center}
+    .chips{display:flex;gap:6px;padding:6px 10px 0;overflow-x:auto;scrollbar-width:none}
+    .chips::-webkit-scrollbar{display:none}
+    .chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;min-height:38px;padding:0 13px;font-size:14px;font-weight:700;white-space:nowrap}
+    .chip .n{margin-left:5px;font-size:12px;font-weight:600;color:var(--muted)}
+    .chip.on{background:var(--text);border-color:var(--text);color:#fff}
+    .chip.on .n{color:rgba(255,255,255,.7)}
+    .count{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:14px;padding:0 6px 6px}
+    .count[hidden]{display:none}
+    .count button{border:0;background:none;color:var(--primary);font-weight:700;padding:8px 0}
+    .cat-title{font-size:19px;font-weight:800;margin:22px 6px 8px;display:flex;align-items:baseline;gap:8px;letter-spacing:-.01em}
+    .cat-title:first-child{margin-top:4px}
+    .cat-title span{font-size:14px;color:var(--muted);font-weight:600}
+    .grid{display:grid;grid-template-columns:1fr;gap:18px 6px}
+    body.compact .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 6px}
+    @media(min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))} body.compact .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(min-width:980px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))} body.compact .grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    .card{content-visibility:auto;contain-intrinsic-size:auto 322px}
+    .gallery{position:relative;aspect-ratio:3/4;background:#eceaf3;border-radius:12px;overflow:hidden}
+    .card.in-cart .gallery:after{content:"";position:absolute;inset:0;border:3px solid var(--primary);border-radius:12px;pointer-events:none}
+    .slides{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .slides::-webkit-scrollbar{display:none}
+    .slide{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;border:0;padding:0;background:transparent;display:block}
+    .slide img{width:100%;height:100%;object-fit:cover;display:block}
+    .dots{position:absolute;left:0;right:0;bottom:9px;display:flex;justify-content:center;gap:5px;pointer-events:none}
+    .dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:0 0 3px rgba(0,0,0,.35)}
+    .dots i.on{background:#fff;width:16px;border-radius:4px}
+    .new{position:absolute;left:8px;top:8px;background:var(--success);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:4px 9px;pointer-events:none}
+    .body{padding:7px 4px 0}
+    .top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 8px}
+    .code{font-weight:800;font-size:16px;letter-spacing:-.01em}
+    .size{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
+    .buy{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:3px}
+    .pack-price{font-size:17px;font-weight:800;color:var(--success);line-height:1.2;white-space:nowrap}
+    .pack-price small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+    .act{flex:none}
+    .add{border:0;background:var(--primary);color:#fff;border-radius:12px;min-width:78px;height:44px;padding:0 12px;font-weight:800;font-size:15px}
+    .add.alt{background:var(--soft);color:var(--primary)}
+    .stepper{display:grid;grid-template-columns:36px 1fr 36px;align-items:center;background:var(--soft);border-radius:12px;overflow:hidden;height:44px;min-width:94px}
+    .stepper button{border:0;padding:0;background:transparent;color:var(--primary);font-size:22px;font-weight:700;height:44px}
+    .stepper span{text-align:center;font-size:14px;font-weight:800;color:var(--primary);line-height:1.25}
+    .only-lg{display:none}
+    body:not(.compact) .code{font-size:20px}
+    body:not(.compact) .pack-price{font-size:21px}
+    body:not(.compact) .pack-price small{font-size:14px}
+    body:not(.compact) .size{font-size:15px}
+    .viewer .only-lg{display:inline}
+    .viewer .only-sm{display:none}
+    .empty{background:#fff;border:1px dashed #d4d0df;border-radius:18px;padding:34px 18px;text-align:center;color:var(--muted)}
+    .cartbar{position:fixed;z-index:10;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(720px,calc(100% - 24px));background:#262330;color:#fff;border-radius:20px;padding:12px 12px 12px 18px;display:none;align-items:center;gap:10px;box-shadow:0 16px 38px rgba(0,0,0,.28)}
+    .cartbar.show{display:flex}
+    .cartbar .sum{margin-right:auto;font-size:13px;line-height:1.4}
+    .cartbar .sum b{font-size:18px}
+    .cartbar button{border:0;background:#25d366;color:#fff;border-radius:14px;padding:14px 18px;font-weight:800;font-size:15px}
+    dialog{border:0;padding:0;border-radius:22px;width:min(640px,calc(100% - 16px));max-height:92dvh;box-shadow:0 24px 80px rgba(25,20,50,.3)}
+    dialog::backdrop{background:rgba(25,20,40,.55)}
+    .mhead{position:sticky;top:0;background:#fff;z-index:2;padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+    .mhead h3{margin:0;font-size:18px}
+    .close{border:0;background:#efedf4;border-radius:11px;width:36px;height:36px;font-size:20px}
+    .mbody{padding:14px 16px}
+    .row{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+    .row img{width:56px;height:56px;border-radius:10px;object-fit:cover;background:#eceaf3}
+    .row .t{font-size:12px;color:var(--muted);line-height:1.4}
+    .row .t b{color:var(--text);font-size:14px}
+    .row .stepper{margin:0;width:140px;grid-template-columns:38px 1fr 38px;height:46px}
+    .row .stepper button{height:46px;font-size:22px}
+    .row .stepper span{font-size:11px}
+    .totals{background:#f8f7fb;border-radius:14px;padding:12px;margin:14px 0;font-size:13px;line-height:1.6}
+    .totals b{font-size:18px;color:var(--success)}
+    label{display:block;font-size:12px;font-weight:800;margin:10px 0 6px}
+    .mbody input,.mbody textarea{font-size:16px;width:100%;border:1px solid var(--line);background:#fbfafe;border-radius:12px;padding:11px 12px;outline:none}
+    .send{display:block;text-align:center;text-decoration:none;width:100%;margin-top:14px;border:0;background:#25d366;color:#fff;border-radius:14px;padding:15px;font-weight:900;font-size:15px}
+    .hint{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.45;text-align:center}
+    .clear{border:0;background:none;color:var(--danger);font-weight:800;font-size:14px;padding:10px;margin-top:4px}
+    .viewer .slides{height:auto;align-items:center;border-radius:14px;background:#eceaf3}
+    .viewer .slide{height:auto}
+    .viewer .slide img{height:auto;max-height:64dvh;object-fit:contain;border-radius:0;background:none}
+    .clabel{position:absolute;left:10px;bottom:24px;background:rgba(255,255,255,.93);font-size:13px;font-weight:700;border-radius:999px;padding:5px 11px}
+    .vgal{position:relative}
+    .viewer h4{margin:14px 0 4px;font-size:17px}
+    .line{color:var(--muted);line-height:1.5}
+    .cchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+    .cchip{border:1px solid var(--line);background:#fff;border-radius:999px;min-height:36px;padding:0 13px;font-size:14px;font-weight:700}
+    .vbuy{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);margin:14px -16px 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .vbuy .pack-price{font-size:21px}
+    .vbuy .add{padding:0 22px}
+    .vbuy .stepper{min-width:190px;grid-template-columns:44px 1fr 44px}
+    .similar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 6px;margin-top:8px}
+    .similar button{border:0;background:none;padding:0;text-align:left;font-size:13px;color:var(--muted);line-height:1.35}
+    .similar img{aspect-ratio:3/4;object-fit:cover;border-radius:10px;margin-bottom:4px}
+    .similar b{display:block;color:var(--text);font-size:14px}
+    .fhead{font-size:15px;font-weight:800;margin:18px 0 8px}
+    .fhead:first-child{margin-top:0}
+    .fhead small{font-weight:500;font-size:13px;color:var(--muted)}
+    .pills{display:flex;flex-wrap:wrap;gap:7px}
+    .ffoot{position:sticky;bottom:0;background:#fff;padding:12px 0 calc(4px + env(safe-area-inset-bottom));display:flex;gap:8px;margin-top:8px}
+    .ffoot .done{margin:0}
+    .ffoot .reset{flex:none;border:0;background:#f2f1f6;border-radius:14px;padding:0 18px;font-weight:700}
+    @media(max-width:350px){body.compact .body .add{min-width:0;padding:0 8px;font-size:14px} body.compact .body .stepper{min-width:78px;grid-template-columns:28px 1fr 28px} body.compact .pack-price{font-size:15px}}
+    button:focus-visible,a:focus-visible{outline:3px solid #b5adff;outline-offset:2px}
+    @media(prefers-reduced-motion:reduce){.tools{transition:none} #optDialog[open]{animation:none}}
+    .viewer img{width:100%;display:block;background:#eceaf3}
+    #optDialog{width:min(640px,100%);max-width:none;margin:auto auto 0;border-radius:22px 22px 0 0;max-height:90dvh}
+    #optDialog[open]{animation:up .16s ease-out}
+    @keyframes up{from{transform:translateY(40px);opacity:.4}}
+    .ohead{display:flex;align-items:center;gap:12px}
+    .ohead img{width:44px;height:56px;object-fit:cover;border-radius:8px}
+    .ohead h3{line-height:1.25}
+    .ohead small{display:block;font-size:14px;font-weight:500;color:var(--muted)}
+    .ocolors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+    .ocolors button{position:relative;border:2px solid var(--line);background:#fff;border-radius:12px;padding:0 0 7px;overflow:hidden;font-size:13px;font-weight:700;line-height:1.2}
+    .ocolors img,.ocolors i{display:block;width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:6px;border-bottom:1px solid var(--line)}
+    .ocolors i{aspect-ratio:3/2}
+    #optSizes .fhead,#optRows .fhead{margin-top:16px}
+    .osizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+    .osizes button{position:relative;border:2px solid var(--line);background:#fff;border-radius:12px;min-height:52px;font-size:17px;font-weight:800}
+    .ocolors .on,.osizes .on{border-color:var(--primary);background:var(--soft);color:var(--primary)}
+    .ocolors .on:after,.osizes .on:after{content:"✓";position:absolute;right:4px;top:4px;width:20px;height:20px;border-radius:50%;background:var(--primary);color:#fff;font-size:12px;line-height:20px;text-align:center}
+    .orow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-weight:700}
+    .orow .stepper{min-width:150px;grid-template-columns:44px 1fr 44px}
+    .orow.zero{color:var(--muted)}
+    .ofoot{position:sticky;bottom:0;background:#fff;padding:12px 0 calc(6px + env(safe-area-inset-bottom))}
+    .ofoot .done{margin:0}
+    .done:disabled{background:#e4e2ec;color:var(--muted)}
+    .done{width:100%;margin-top:6px;border:0;background:var(--primary);color:#fff;border-radius:14px;padding:15px;font-weight:900;font-size:15px}
+    .viewer .line{font-size:15px}
+    .status{padding:40px 10px;text-align:center;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div class="brand"><b>UN REAL</b><span id="meta"></span></div>
+      <h1>Sepete ekle, WhatsApp'tan gönder</h1>
+    </section>
+
+    <div class="tools" id="tools">
+      <div class="tool-row">
+        <input id="search" type="search" placeholder="Kod veya model ara" aria-label="Ara" autocomplete="off">
+        <button type="button" id="openFilter">Sırala · Seç</button>
+        <button type="button" id="viewToggle" aria-label="Fotoğraf boyutunu değiştir"></button>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <div class="count" id="count" hidden></div>
+    <div id="list"><div class="status">Katalog yükleniyor…</div></div>
+  </main>
+
+  <div class="cartbar" id="cartbar">
+    <div class="sum" id="cartsum"></div>
+    <button id="openCart">Sepeti Gör →</button>
+  </div>
+
+  <dialog id="cartDialog">
+    <div class="mhead"><h3>Sepetim</h3><button class="close" data-close>×</button></div>
+    <div class="mbody">
+      <div id="cartRows"></div>
+      <div class="totals" id="cartTotals"></div>
+      <label for="custName">Adınız / Firma adınız (isteğe bağlı)</label>
+      <input id="custName" maxlength="80" autocomplete="name" placeholder="Örn. Ayşe Yılmaz – Yılmaz Butik">
+      <label for="custNote">Not (isteğe bağlı)</label>
+      <textarea id="custNote" maxlength="300" rows="2" placeholder="Renk tercihi, teslimat vb."></textarea>
+      <a class="send" id="sendOrder" href="#" target="_blank" rel="noopener">WhatsApp ile Siparişi Gönder</a>
+      <div class="hint">WhatsApp açılır ve sipariş listeniz hazır mesaj olarak gelir. Göndermek için WhatsApp'ta gönder tuşuna basın.</div>
+      <div style="text-align:center"><button class="clear" id="clearCart">Sepeti boşalt</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="optDialog">
+    <div class="mhead"><div class="ohead" id="optHead"></div><button class="close" data-close aria-label="Kapat">×</button></div>
+    <div class="mbody">
+      <div id="optColors"></div>
+      <div id="optSizes"></div>
+      <div id="optRows"></div>
+      <div class="ofoot"><button class="done" id="optDone"></button></div>
+    </div>
+  </dialog>
+
+  <dialog id="filterDialog">
+    <div class="mhead"><h3>Sırala ve seç</h3><button class="close" data-close aria-label="Kapat">×</button></div>
+    <div class="mbody" id="filterBody"></div>
+  </dialog>
+
+  <dialog id="viewDialog">
+    <div class="mhead"><h3 id="viewTitle"></h3><button class="close" data-close>×</button></div>
+    <div class="mbody viewer" id="viewBody"></div>
+  </dialog>
+
+<script>
+(() => {
+  "use strict";
+  const CART_KEY = "unrealKatalogSepet";
+  const NAME_KEY = "unrealKatalogMusteri";
+  const NEW_DAYS = 7;
+  const KEY_SEP = "::";
+  const $ = id => document.getElementById(id);
+  let data = null, products = [], cart = {}, search = "", sortMode = "smart";
+  const catSel = new Set();      // seçili kategoriler (küçük harf); boşsa "Tümü"
+  const traitSel = new Set();    // seçili özellikler
+  let opt = null;                // açık renk/beden paneli: {p, colors, sizes, qty, editing}
+
+  const norm = s => String(s || "").toLocaleLowerCase("tr-TR").trim();
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+  const money = n => new Intl.NumberFormat("tr-TR",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}).format(Math.round(n*100)/100) + " ₺";
+  const fmtDate = iso => iso ? new Intl.DateTimeFormat("tr-TR",{day:"2-digit",month:"long",year:"numeric"}).format(new Date(iso)) : "";
+  const packPrice = p => p.price * p.pack;
+  function packLabel(n) {
+    // Türkçe ek: 6'lı, 10'lu, 12'li, 20'li, 3'lü …
+    const units = {1:"li",2:"li",3:"lü",4:"lü",5:"li",6:"lı",7:"li",8:"li",9:"lu"};
+    const tens = {10:"lu",20:"li",30:"lu",40:"lı",50:"li",60:"lı",70:"li",80:"li",90:"lı"};
+    const v = Number(n);
+    const suf = v % 10 ? units[v % 10] : v % 100 ? tens[v % 100] : (v % 1000 ? "lü" : "li");
+    return `${v}'${suf}`;
+  }
+
+  const catsOf = p => (p.cats && p.cats.length) ? p.cats : ["Diğer"];
+  const mainCat = p => catsOf(p)[0];
+  const sizesOf = p => Array.isArray(p.sizeList) ? p.sizeList.filter(Boolean) : [];
+  const colorsOf = p => Array.isArray(p.colorList) ? p.colorList.filter(c => c && c.name) : [];
+  // Birden fazla renk varsa müşteri sepete eklerken seçer.
+  // Beden yalnızca panelde "Tek beden" işaretlenmiş, birden fazla bedenli ürünlerde sorulur.
+  const needsChoice = p => p.optColors.length > 1 || p.optSizes.length > 1;
+  // Sepet anahtarı: ürün::beden::renk (boş olanlar yazılmaz)
+  const keyOf = (id, size, color) => color ? [id, size, color].join(KEY_SEP) : size ? id + KEY_SEP + size : id;
+  function parseKey(key) {
+    const [id, size = "", color = ""] = key.split(KEY_SEP);
+    return {id, size, color};
+  }
+  const variantText = l => [l.color, l.size].filter(Boolean).join(" · ");
+
+  const COLOR_HEX = {siyah:"#1d1c1f",beyaz:"#fff",ten:"#d9b594",krem:"#f3e8d0",ekru:"#efe6d4",vizon:"#a58a7b",pudra:"#ecc9c4",bordo:"#6e1423",kahverengi:"#6b4430",lacivert:"#1f2d55",yeşil:"#8fa58c",kırmızı:"#c4161c",gri:"#9b9ba1",pembe:"#f0a9bd",mavi:"#a9c8dc",mor:"#7a5a94",mürdüm:"#5c2a4a",haki:"#76734a"};
+  const colorHex = name => COLOR_HEX[Object.keys(COLOR_HEX).find(k => norm(name).includes(k))] || "#e4e2ec";
+  // Renkler panelden liste olarak veya düz yazıyla ("Siyah,beyaz,ten") gelebilir. "Karışık" seçim değildir.
+  function colorOptions(p) {
+    const list = colorsOf(p).filter(c => !/karışık/.test(norm(c.name)));
+    if (list.length) return list.map(c => ({name:c.name, photo:c.photo && list.filter(x => x.photo === c.photo).length === 1 ? c.photo : ""}));
+    const text = String(p.colors || "");
+    if (/karışık/.test(norm(text))) return [];
+    let names = text.split(/[,;/+]/);
+    const words = text.trim().split(/\s+/);
+    if (names.length === 1 && words.every(w => COLOR_HEX[norm(w)])) names = words;
+    names = names.map(n => n.trim()).filter(Boolean).map(n => n[0].toLocaleUpperCase("tr-TR") + n.slice(1));
+    return [...new Set(names)].map(name => ({name, photo:""}));
+  }
+  const productQty = id => Object.entries(cart).reduce((s, [k, q]) => s + (parseKey(k).id === id ? q : 0), 0);
+
+  const ageDays = p => p.arrival ? Math.max(0, (Date.now() - new Date(p.arrival + "T12:00:00").getTime()) / 86400000) : 999;
+  const isNew = p => ageDays(p) <= NEW_DAYS;
+
+  // Ürün adı ve etiketlerinden çıkarılan özellikler.
+  const TRAITS = [
+    ["Bambu", /bambu/], ["Pamuklu", /pamuk|penye/], ["Dantelli", /dantel/],
+    ["Lazer kesim", /lazer/], ["Yüksek bel", /yüksek\s*bel/], ["Toparlayıcı", /topar|topwr|korse/]
+  ];
+  function traitsOf(p) {
+    const text = norm([p.name, p.tags, catsOf(p).join(" ")].join(" "));
+    return TRAITS.filter(([, re]) => re.test(text)).map(([name]) => name);
+  }
+
+  /* Önerilen sıralama:
+     1) Yeni gelenler öne çıkar (etkisi haftalar içinde azalır).
+     2) Bedeni yazılmış ürünler küçük bir artı alır.
+     3) Aynı kategori ve aynı tip ürünler üst üste gelmez.
+     4) Aynı modelin renkleri (100 beyaz, 100 siyah…) yan yana durur. */
+  const familyOf = p => {
+    const m = norm(p.code).match(/^(\S+) (beyaz|siyah|ten|krem|ekru|vizon|lacivert|kırmızı|bordo|gri|pembe)$/);
+    return m ? `${m[1]}|${mainCat(p)}|${p.price}` : p.id;
+  };
+  const baseScore = p => 60 * Math.exp(-ageDays(p) / 21) + (p.sizes ? 4 : 0);
+  const smartCache = new Map();
+  function smartOrder(list) {
+    const families = new Map();
+    for (const p of list) {
+      const k = familyOf(p);
+      if (!families.has(k)) families.set(k, []);
+      families.get(k).push(p);
+    }
+    const totals = new Map();
+    const pool = [...families.values()].map(items => {
+      items.sort((a, b) => b.photos.length - a.photos.length || String(a.code).localeCompare(String(b.code), "tr"));
+      const p = items[0];
+      totals.set(mainCat(p), (totals.get(mainCat(p)) || 0) + 1);
+      return {items, cat:mainCat(p), traits:p.traits, score:Math.max(...items.map(baseScore))};
+    });
+    const used = new Map(), recent = [], out = [];
+    while (pool.length) {
+      let best = 0, bestVal = -Infinity;
+      pool.forEach((g, i) => {
+        let v = g.score - 60 * (used.get(g.cat) || 0) / totals.get(g.cat);
+        recent.forEach((r, k) => {
+          if (r.cat === g.cat) v -= 24 / (k + 1);
+          if (r.traits.some(t => g.traits.includes(t))) v -= 9 / (k + 1);
+        });
+        if (v > bestVal) { bestVal = v; best = i; }
+      });
+      const g = pool.splice(best, 1)[0];
+      used.set(g.cat, (used.get(g.cat) || 0) + 1);
+      recent.unshift(g); recent.length = Math.min(recent.length, 4);
+      out.push(...g.items);
+    }
+    return out;
+  }
+
+  // Benzer modeller: aynı kategori, ortak özellik, aynı beden yazısı ve yakın fiyat.
+  function similarTo(p) {
+    const score = x => (mainCat(x) === mainCat(p) ? 5 : 0)
+      + 2 * x.traits.filter(t => p.traits.includes(t)).length
+      + (p.sizes && norm(x.sizes) === norm(p.sizes) ? 2 : 0)
+      + 3 * Math.min(x.price, p.price) / Math.max(x.price, p.price)
+      + Math.exp(-ageDays(x) / 30);
+    return products.filter(x => x.id !== p.id && x.photos.length).map(x => [score(x), x]).sort((a, b) => b[0] - a[0]).slice(0, 6).map(x => x[1]);
+  }
+
+  function loadCart() {
+    try { cart = JSON.parse(localStorage.getItem(CART_KEY) || "{}") || {}; } catch (_) { cart = {}; }
+    for (const key of Object.keys(cart)) {
+      const {id, size, color} = parseKey(key);
+      const p = products.find(x => x.id === id);
+      const ok = p && cart[key] > 0 && (!size || p.optSizes.includes(size)) && (!color || p.optColors.some(c => c.name === color));
+      if (!ok) delete cart[key];
+    }
+    saveCart();
+    $("custName").value = (() => { try { return localStorage.getItem(NAME_KEY) || ""; } catch (_) { return ""; } })();
+  }
+  function saveCart() { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (_) {} }
+
+  function categoryOrder() { return data.categoryOrder || []; }
+  function catRank(name) {
+    const i = categoryOrder().findIndex(c => norm(c) === norm(name));
+    return i >= 0 ? i : 500;
+  }
+
+  function visible() {
+    let list = products;
+    if (traitSel.size) list = list.filter(p => [...traitSel].every(t => p.traits.includes(t)));
+    if (catSel.size) list = list.filter(p => catsOf(p).some(c => catSel.has(norm(c))));
+    if (search) {
+      const q = norm(search);
+      list = list.filter(p => norm([p.code, catsOf(p).join(" "), p.name, p.colors, p.sizes, p.tags].join(" ")).includes(q));
+    }
+    const byCode = (a,b) => String(a.code).localeCompare(String(b.code), "tr", {numeric:true});
+    if (sortMode === "smart") {
+      const k = list.map(p => p.id).join();
+      if (!smartCache.has(k)) smartCache.set(k, smartOrder(list));
+      return smartCache.get(k);
+    }
+    list = [...list];
+    if (sortMode === "category") list.sort((a,b) => catRank(mainCat(a)) - catRank(mainCat(b)) || mainCat(a).localeCompare(mainCat(b),"tr") || (b.arrival||"").localeCompare(a.arrival||"") || byCode(a,b));
+    if (sortMode === "new") list.sort((a,b) => (b.arrival||"").localeCompare(a.arrival||"") || byCode(a,b));
+    if (sortMode === "price_asc") list.sort((a,b) => a.price - b.price || byCode(a,b));
+    if (sortMode === "price_desc") list.sort((a,b) => b.price - a.price || byCode(a,b));
+    if (sortMode === "code") list.sort(byCode);
+    return list;
+  }
+
+  // Beden panelde nasıl yazıldıysa öyle gösterilir; bölünmez, yorumlanmaz.
+  const sizeText = p => String(p.sizes || "").trim();
+
+  function actHTML(p) {
+    const qty = productQty(p.id);
+    if (needsChoice(p)) return `<button class="add ${qty ? "alt" : ""}" data-choose aria-label="${esc(p.code)} ${qty ? "seçimi düzenle" : "sepete ekle"}">${qty ? `✓ ${qty} paket` : `<span class="only-sm">+ Ekle</span><span class="only-lg">Sepete ekle</span>`}</button>`;
+    return qty
+      ? `<div class="stepper"><button data-dec aria-label="Azalt">−</button><span>${qty}<span class="only-lg"> paket · ${qty*p.pack} adet</span></span><button data-inc aria-label="Artır">+</button></div>`
+      : `<button class="add" data-inc aria-label="${esc(p.code)} sepete ekle"><span class="only-sm">+ Ekle</span><span class="only-lg">Sepete ekle</span></button>`;
+  }
+
+  // 890 ₺ / 10 × 89 ₺
+  const priceHTML = p => `<div class="pack-price">${money(packPrice(p))}<small>${p.pack > 1 ? `${p.pack} × ${money(p.price)}` : "paket fiyatı"}</small></div>`;
+
+  const thumbOf = p => p.thumb || p.photos[0] || "";
+  const cardPhoto = p => document.body.classList.contains("compact") ? thumbOf(p) : p.photos[0] || "";
+  // Listede ürünün yalnızca ilk fotoğrafı yüklenir; diğerleri ürüne dokununca gelir.
+  function galleryHTML(p, view, ratio) {
+    const colorByPhoto = new Map(view ? [] : colorsOf(p).filter((c, _, all) => c.photo && all.filter(x => x.photo === c.photo).length === 1).map(c => [c.photo, c.name]));
+    const slide = (src, i) => {
+      const alt = `alt="${esc(p.code)} fotoğraf ${i+1}" decoding="async"`;
+      if (view) return `<button class="slide" data-view aria-label="${esc(p.code)} ayrıntı"><img ${i ? `data-src="${esc(src)}"` : `src="${esc(cardPhoto(p))}" loading="lazy"`} ${alt}></button>`;
+      // Büyük fotoğraf inerken listede yüklenmiş küçük hali görünür.
+      const hold = i || !ratio ? "" : `style="aspect-ratio:${ratio};background:center/contain no-repeat url('${esc(thumbOf(p))}')"`;
+      return `<div class="slide"><img src="${esc(src)}" ${i ? `loading="lazy"` : hold} ${alt}>${colorByPhoto.has(src) ? `<span class="clabel">${esc(colorByPhoto.get(src))}</span>` : ""}</div>`;
+    };
+    return `<div class="slides">${p.photos.map(slide).join("")}</div>
+        ${p.photos.length > 1 ? `<div class="dots">${p.photos.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>` : ""}`;
+  }
+  function loadSlides(e) {
+    const g = e.target.closest?.(".gallery");
+    if (g) g.querySelectorAll("img[data-src]").forEach(img => { img.src = img.dataset.src; img.removeAttribute("data-src"); });
+  }
+  document.addEventListener("pointerover", loadSlides, {passive:true});
+  document.addEventListener("touchstart", loadSlides, {passive:true});
+
+  // Kartlar bir kez oluşturulur; filtre ve sıralama değişince sadece yerleri değişir.
+  const cards = new Map();
+  function cardOf(p) {
+    let el = cards.get(p.id);
+    if (!el) {
+      const t = document.createElement("template");
+      t.innerHTML = cardHTML(p);
+      el = t.content.firstElementChild;
+      bindGalleries(el);
+      cards.set(p.id, el);
+    }
+    return el;
+  }
+  function gridOf(items) {
+    const g = document.createElement("div");
+    g.className = "grid";
+    g.append(...items.map(cardOf));
+    return g;
+  }
+  function titleOf(name, n) {
+    const t = document.createElement("div");
+    t.className = "cat-title";
+    t.innerHTML = `${esc(name)} <span>${n} model</span>`;
+    return t;
+  }
+  function refreshCard(p) {
+    const el = cards.get(p.id);
+    if (!el) return;
+    el.classList.toggle("in-cart", productQty(p.id) > 0);
+    el.querySelector(".act").innerHTML = actHTML(p);
+  }
+
+  function cardHTML(p) {
+    return `<article class="card ${productQty(p.id) ? "in-cart" : ""}" data-id="${esc(p.id)}">
+      <div class="gallery">
+        ${galleryHTML(p, true)}
+        ${isNew(p) ? `<span class="new">Yeni</span>` : ""}
+      </div>
+      <div class="body">
+        <div class="top"><div class="code">${esc(p.code)}</div><div class="size">${esc(sizeText(p))}</div></div>
+        <div class="buy">${priceHTML(p)}<div class="act">${actHTML(p)}</div></div>
+      </div>
+    </article>`;
+  }
+
+  // Fotoğraf kaydırınca alttaki noktaları güncelle.
+  function bindGalleries(root) {
+    root.querySelectorAll(".slides").forEach(sl => {
+      const dots = sl.parentElement.querySelectorAll(".dots i");
+      if (dots.length < 2) return;
+      sl.addEventListener("scroll", () => {
+        const i = Math.round(sl.scrollLeft / sl.clientWidth);
+        dots.forEach((d, k) => d.classList.toggle("on", k === i));
+      }, {passive:true});
+    });
+  }
+
+  function gotoSlide(card, idx) {
+    const sl = card.querySelector(".slides");
+    if (sl) sl.scrollTo({left: idx * sl.clientWidth, behavior:"smooth"});
+  }
+
+  function renderChips() {
+    const counts = new Map();
+    for (const p of products) for (const c of new Set(catsOf(p).map(norm))) counts.set(c, (counts.get(c) || 0) + 1);
+    $("chips").innerHTML = [`<button class="chip ${catSel.size ? "" : "on"}" data-cat="">Tümü</button>`]
+      .concat(data.categories.map(c => `<button class="chip ${catSel.has(norm(c)) ? "on" : ""}" data-cat="${esc(c)}">${esc(c)}<span class="n">${counts.get(norm(c)) || 0}</span></button>`)).join("");
+  }
+
+  const SORTS = [
+    ["smart", "Önerilen"],
+    ["new", "Yeni gelenler"],
+    ["category", "Kategori"],
+    ["price_asc", "Ucuzdan pahalıya"],
+    ["price_desc", "Pahalıdan ucuza"],
+    ["code", "Ürün kodu"]
+  ];
+  function renderFilter() {
+    const traits = TRAITS.map(t => t[0]).filter(t => products.some(p => p.traits.includes(t)));
+    const pill = (kind, v, on, label = v) => `<button type="button" class="chip ${on ? "on" : ""}" aria-pressed="${on}" data-${kind}="${esc(v)}">${esc(label)}</button>`;
+    const n = visible().length;
+    $("filterBody").innerHTML = `
+      <div class="fhead">Özellik</div><div class="pills">${traits.map(v => pill("trait", v, traitSel.has(v))).join("")}</div>
+      <div class="fhead">Sıralama <small>Önerilen: yeniler önde, çeşitler karışık</small></div><div class="pills">${SORTS.map(([v, name]) => pill("sort", v, sortMode === v, name)).join("")}</div>
+      <div class="ffoot"><button type="button" class="reset" data-reset>Temizle</button><button type="button" class="done" data-close>${n} modeli göster</button></div>`;
+  }
+
+  function resetFilters() {
+    traitSel.clear(); catSel.clear();
+    search = ""; $("search").value = ""; sortMode = "smart";
+  }
+
+  function render() {
+    const list = visible();
+    const nf = traitSel.size;
+    $("openFilter").classList.toggle("on", nf > 0 || sortMode !== "smart");
+    const active = nf || search || catSel.size || sortMode !== "smart";
+    $("count").hidden = !active;
+    $("count").innerHTML = active ? `<span>${[`${list.length} model`, ...traitSel, sortMode !== "smart" ? SORTS.find(x => x[0] === sortMode)[1] : ""].filter(Boolean).map(esc).join(" · ")}</span><button type="button" data-reset>Temizle</button>` : "";
+    renderChips();
+    const out = [];
+    if (!list.length) {
+      const d = document.createElement("div");
+      d.className = "empty";
+      d.textContent = "Aramanıza uygun model bulunamadı.";
+      out.push(d);
+    } else if (sortMode === "category" && !search) {
+      const groups = new Map();
+      for (const p of list) groups.has(mainCat(p)) ? groups.get(mainCat(p)).push(p) : groups.set(mainCat(p), [p]);
+      for (const [name, items] of groups) out.push(titleOf(name, items.length), gridOf(items));
+    } else out.push(gridOf(list));
+    $("list").replaceChildren(...out);
+    renderCartBar();
+  }
+
+  // Kategori değişince listenin başına dön (sadece aşağıdaysak).
+  function scrollToResults() {
+    const top = $("list").getBoundingClientRect().top + window.scrollY - $("tools").offsetHeight - 40;
+    if (window.scrollY > top) window.scrollTo(0, Math.max(0, top));
+  }
+
+  function toggleCat(name) {
+    if (!name) catSel.clear();
+    else if (catSel.has(norm(name))) catSel.delete(norm(name));
+    else catSel.add(norm(name));
+    render();
+    scrollToResults();
+  }
+
+  function cartLines() {
+    const order = new Map(products.map((p, i) => [p.id, i]));
+    return Object.entries(cart)
+      .map(([key, qty]) => { const {id, size, color} = parseKey(key); return {key, p:products.find(x => x.id === id), size, color, qty}; })
+      .filter(l => l.p && l.qty > 0)
+      .sort((a, b) => order.get(a.p.id) - order.get(b.p.id) || a.p.optColors.findIndex(c => c.name === a.color) - b.p.optColors.findIndex(c => c.name === b.color) || a.p.optSizes.indexOf(a.size) - b.p.optSizes.indexOf(b.size));
+  }
+  function cartTotals() {
+    const lines = cartLines();
+    return {
+      lines,
+      models: new Set(lines.map(l => l.p.id)).size,
+      packs: lines.reduce((s,l) => s + l.qty, 0),
+      pieces: lines.reduce((s,l) => s + l.qty * l.p.pack, 0),
+      total: lines.reduce((s,l) => s + l.qty * packPrice(l.p), 0)
+    };
+  }
+
+  function renderCartBar() {
+    const t = cartTotals();
+    $("cartbar").classList.toggle("show", t.packs > 0);
+    $("cartsum").innerHTML = `${t.models} model · ${t.packs} paket · ${t.pieces} adet<br><b>${money(t.total)}</b>`;
+  }
+
+  function renderCartDialog() {
+    const t = cartTotals();
+    if (!t.lines.length) { $("cartDialog").close(); return; }
+    $("cartRows").innerHTML = t.lines.map(({key, p, size, color, qty}) => `
+      <div class="row" data-key="${esc(key)}">
+        <img src="${esc(thumbOf(p))}" alt="">
+        <div class="t"><b>${esc(p.code)}</b><br>${size || color ? `<b>${esc(variantText({size, color}))}</b><br>` : ""}${packLabel(p.pack)} paket<br><b>${money(qty * packPrice(p))}</b></div>
+        <div class="stepper"><button data-dec>−</button><span>${qty} paket<br>${qty*p.pack} adet</span><button data-inc>+</button></div>
+      </div>`).join("");
+    $("cartTotals").innerHTML = `${t.models} model · ${t.packs} paket · ${t.pieces} adet<br>Toplam: <b>${money(t.total)}</b>`;
+  }
+
+  function openOptions(p) {
+    const lines = cartLines().filter(l => l.p.id === p.id && (l.size || l.color));
+    opt = {p, editing:productQty(p.id) > 0, colors:new Set(lines.map(l => l.color).filter(Boolean)), sizes:new Set(lines.map(l => l.size).filter(Boolean)), qty:new Map()};
+    if (lines.length) for (const key of optKeys()) opt.qty.set(key, cart[key] || 0);
+    const more = `<small>Birden fazla seçebilirsiniz</small>`;
+    $("optHead").innerHTML = `<img src="${esc(thumbOf(p))}" alt=""><h3>${esc(p.code)}<small>${packLabel(p.pack)} paket ${money(packPrice(p))}</small></h3>`;
+    $("optColors").innerHTML = p.optColors.length > 1 ? `<div class="fhead">Renk seçin ${more}</div><div class="ocolors">${p.optColors.map(c => `<button type="button" data-ocolor="${esc(c.name)}">${c.photo ? `<img src="${esc(c.photo)}" alt="">` : `<i style="background:${colorHex(c.name)}"></i>`}${esc(c.name)}</button>`).join("")}</div>` : "";
+    $("optSizes").innerHTML = p.optSizes.length > 1 ? `<div class="fhead">Beden seçin ${more}</div><div class="osizes">${p.optSizes.map(v => `<button type="button" data-osize="${esc(v)}">${esc(v)}</button>`).join("")}</div>` : "";
+    renderOptions();
+    $("optDialog").showModal();
+    $("optDialog").scrollTop = 0;
+  }
+  // Seçilen her renk ve beden birleşimi ayrı bir satırdır.
+  function optKeys() {
+    const {p, colors, sizes} = opt;
+    const cs = p.optColors.length > 1 ? p.optColors.map(c => c.name).filter(c => colors.has(c)) : [""];
+    const ss = p.optSizes.length > 1 ? p.optSizes.filter(v => sizes.has(v)) : [""];
+    return cs.flatMap(c => ss.map(v => keyOf(p.id, v, c)));
+  }
+  const optQty = key => opt.qty.get(key) ?? 1;
+  function renderOptions() {
+    const {p, colors, sizes, editing} = opt;
+    const mark = (b, on) => { b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); };
+    $("optColors").querySelectorAll("[data-ocolor]").forEach(b => mark(b, colors.has(b.dataset.ocolor)));
+    $("optSizes").querySelectorAll("[data-osize]").forEach(b => mark(b, sizes.has(b.dataset.osize)));
+    const needColor = p.optColors.length > 1 && !colors.size;
+    const needSize = p.optSizes.length > 1 && !sizes.size;
+    $("optSizes").hidden = needColor;
+    const keys = needColor || needSize ? [] : optKeys();
+    $("optRows").innerHTML = keys.length ? `<div class="fhead">Paket adedi</div>${keys.map(k => `<div class="orow ${optQty(k) ? "" : "zero"}" data-okey="${esc(k)}"><span>${esc(variantText(parseKey(k)))}</span><div class="stepper"><button type="button" data-odec aria-label="Azalt">−</button><span>${optQty(k)} paket</span><button type="button" data-oinc aria-label="Artır">+</button></div></div>`).join("")}` : "";
+    const packs = keys.reduce((n, k) => n + optQty(k), 0);
+    const remove = editing && !packs;
+    $("optDone").disabled = !packs && !remove;
+    $("optDone").textContent = remove ? "Sepetten çıkar" : needColor ? "Renk seçin" : needSize ? "Beden seçin" : !packs ? "Paket adedi seçin" : `${editing ? "Sepeti güncelle" : "Sepete ekle"} · ${packs} paket · ${money(packs * packPrice(p))}`;
+  }
+  function optClick(e) {
+    const c = e.target.closest("[data-ocolor]"), v = e.target.closest("[data-osize]"), row = e.target.closest("[data-okey]");
+    const flip = (set, x) => set.has(x) ? set.delete(x) : set.add(x);
+    const before = $("optSizes").hidden, rowsBefore = !$("optRows").innerHTML;
+    if (c) flip(opt.colors, c.dataset.ocolor);
+    else if (v) flip(opt.sizes, v.dataset.osize);
+    else if (row && e.target.closest("[data-oinc],[data-odec]")) opt.qty.set(row.dataset.okey, Math.max(0, optQty(row.dataset.okey) + (e.target.closest("[data-oinc]") ? 1 : -1)));
+    else return;
+    renderOptions();
+    // Yeni açılan adım ekranın altında kalıyorsa görünür yap.
+    if (before && !$("optSizes").hidden && $("optSizes").innerHTML || rowsBefore && $("optRows").innerHTML) $("optDialog").scrollTo({top:$("optDialog").scrollHeight, behavior:"smooth"});
+  }
+  function applyOptions() {
+    const {p} = opt;
+    const keys = optKeys(); // seçim kalmadıysa ürün sepetten çıkar
+    for (const key of Object.keys(cart)) if (parseKey(key).id === p.id) delete cart[key];
+    for (const key of keys) if (optQty(key)) cart[key] = optQty(key);
+    $("optDialog").close();
+    cartChanged(p);
+  }
+
+  // Aynı ürün hem listede hem ayrıntı penceresinde açık olabilir.
+  function cartChanged(p) {
+    saveCart();
+    refreshCard(p);
+    const v = document.querySelector(".vbuy");
+    if (v && v.dataset.id === p.id) v.querySelector(".act").innerHTML = actHTML(p);
+    renderCartBar();
+    if ($("cartDialog").open) renderCartDialog();
+  }
+
+  function change(key, delta) {
+    const next = Math.max(0, (cart[key] || 0) + delta);
+    if (next) cart[key] = next; else delete cart[key];
+    const p = products.find(x => x.id === parseKey(key).id);
+    if (p) cartChanged(p);
+  }
+
+  function orderMessage() {
+    const t = cartTotals();
+    const name = $("custName").value.trim();
+    const note = $("custNote").value.trim();
+    const clean = s => String(s || "").replace(/[*_~`]/g, "");
+    const groups = [];
+    for (const l of t.lines) {
+      let g = groups.find(x => x.p.id === l.p.id);
+      if (!g) groups.push(g = {p:l.p, lines:[]});
+      g.lines.push(l);
+    }
+    const blocks = groups.map(({p, lines}, i) => {
+      const qty = lines.reduce((s, l) => s + l.qty, 0);
+      const head = `*${i+1}) ${clean(p.code)}*${p.cats && p.cats.length ? " · " + clean(p.cats.join(", ")) : ""}${sizeText(p) && !lines.some(l => l.size) ? `\n   Beden: ${clean(sizeText(p))}` : ""}`;
+      const body = lines.some(l => l.size || l.color)
+        ? lines.map(l => `   ${clean(variantText(l)) || "Renk/beden seçilmedi"}: ${l.qty} paket × ${packLabel(p.pack)} = ${l.qty*p.pack} adet`)
+        : [`   ${qty} paket × ${packLabel(p.pack)} = ${qty*p.pack} adet`];
+      return [head, ...body, `   Adet fiyatı ${money(p.price)} → *${money(qty*packPrice(p))}*`].join("\n");
+    });
+    return [
+      "🛒 *YENİ SİPARİŞ*",
+      ...(name ? [`👤 ${clean(name)}`] : []),
+      "",
+      blocks.join("\n\n"),
+      "",
+      "━━━━━━━━━━━━",
+      `📦 Toplam: ${t.packs} paket / ${t.pieces} adet`,
+      `💰 *TUTAR: ${money(t.total)}*`,
+      ...(note ? ["", `📝 Not: ${clean(note)}`] : []),
+      "",
+      `🗓 Katalog tarihi: ${fmtDate(data.updatedAt)}`
+    ].join("\n");
+  }
+
+  function sendOrder() {
+    const name = $("custName").value.trim();
+    try { localStorage.setItem(NAME_KEY, name); } catch (_) {}
+    $("sendOrder").href = `https://wa.me/${data.whatsapp}?text=${encodeURIComponent(orderMessage())}`;
+  }
+
+  function openViewer(p) {
+    const colors = colorsOf(p);
+    const info = [sizeText(p) && `Beden: ${sizeText(p)}`, !colors.length && p.colors ? `Renk: ${p.colors}` : ""].filter(Boolean);
+    const similar = similarTo(p);
+    $("viewTitle").textContent = p.code;
+    const img = cards.get(p.id)?.querySelector("img");
+    $("viewBody").innerHTML = `<div class="vgal">${galleryHTML(p, false, img?.naturalWidth ? img.naturalWidth / img.naturalHeight : 0)}</div>
+      ${colors.length ? `<div class="cchips">${colors.map(c => `<button type="button" class="cchip" data-goto="${p.photos.indexOf(c.photo)}">${esc(c.name)}</button>`).join("")}</div>` : ""}
+      ${p.name ? `<h4>${esc(p.name)}</h4>` : ""}
+      ${info.map(t => `<div class="line">${esc(t)}</div>`).join("")}
+      ${similar.length ? `<h4>Benzer modeller</h4><div class="similar">${similar.map(x => `<button type="button" data-id="${esc(x.id)}" data-view><img src="${esc(thumbOf(x))}" alt="" loading="lazy"><b>${esc(x.code)}</b>${money(packPrice(x))}</button>`).join("")}</div>` : ""}
+      <div class="vbuy" data-id="${esc(p.id)}">${priceHTML(p)}<div class="act">${actHTML(p)}</div></div>`;
+    bindGalleries($("viewBody"));
+    if (!$("viewDialog").open) $("viewDialog").showModal();
+    $("viewDialog").scrollTop = 0;
+  }
+
+  document.addEventListener("click", e => {
+    const close = e.target.closest("[data-close]");
+    if (close) return close.closest("dialog").close();
+    if (e.target.closest("[data-reset]")) {
+      resetFilters(); render();
+      if ($("filterDialog").open) renderFilter();
+      return;
+    }
+    if (e.target.closest("#optDialog")) return optClick(e);
+    const pick = e.target.closest("[data-sort],[data-trait]");
+    if (pick) {
+      const {sort, trait} = pick.dataset;
+      if (sort) sortMode = sort;
+      if (trait) traitSel.has(trait) ? traitSel.delete(trait) : traitSel.add(trait);
+      render(); renderFilter();
+      return;
+    }
+    const go = e.target.closest("[data-goto]");
+    if (go) return Number(go.dataset.goto) >= 0 && gotoSlide($("viewBody"), Number(go.dataset.goto));
+    const keyed = e.target.closest("[data-key]");
+    if (keyed) {
+      if (e.target.closest("[data-inc]")) return change(keyed.dataset.key, 1);
+      if (e.target.closest("[data-dec]")) return change(keyed.dataset.key, -1);
+      return;
+    }
+    const card = e.target.closest("[data-id]");
+    if (card) {
+      const p = products.find(x => x.id === card.dataset.id);
+      if (!p) return;
+      if (e.target.closest("[data-choose]")) return openOptions(p);
+      if (e.target.closest("[data-inc]")) return change(p.id, 1);
+      if (e.target.closest("[data-dec]")) return change(p.id, -1);
+      if (e.target.closest("[data-view]")) return openViewer(p);
+      return;
+    }
+    const chip = e.target.closest("[data-cat]");
+    if (chip) toggleCat(chip.dataset.cat);
+  });
+  document.querySelectorAll("dialog").forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
+  $("optDone").addEventListener("click", applyOptions);
+
+  const VIEW_KEY = "unrealKatalogGorunum2";
+  const ICONS = {
+    large:'<svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="3"/></svg>',
+    compact:'<svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="2" y="2" width="7" height="16" rx="2"/><rect x="11" y="2" width="7" height="16" rx="2"/></svg>'
+  };
+  // Düğme, dokununca geçilecek görünümü gösterir.
+  function setViewMode(mode) {
+    document.body.classList.toggle("compact", mode === "compact");
+    $("viewToggle").innerHTML = ICONS[mode === "compact" ? "large" : "compact"];
+    for (const p of products) {
+      const img = p.thumb && cards.get(p.id)?.querySelector("img");
+      if (img) img.src = cardPhoto(p);
+    }
+  }
+  $("viewToggle").addEventListener("click", () => {
+    const mode = document.body.classList.contains("compact") ? "large" : "compact";
+    // Bakılan ürün ekranda kalsın.
+    const top = $("tools").getBoundingClientRect().bottom;
+    const card = window.scrollY > 200 && [...document.querySelectorAll(".card")].find(c => c.getBoundingClientRect().bottom > top + 60);
+    setViewMode(mode);
+    if (card) window.scrollTo(0, card.getBoundingClientRect().top + window.scrollY - $("tools").offsetHeight - 6);
+    try { localStorage.setItem(VIEW_KEY, mode); } catch (_) {}
+  });
+  setViewMode((() => { try { return localStorage.getItem(VIEW_KEY) || "compact"; } catch (_) { return "compact"; } })());
+
+  // Ürünlere doğru kaydırınca arama/sıralama/kategoriler gizlenir, geri kaydırınca hemen gelir.
+  let lastY = 0;
+  window.addEventListener("scroll", () => {
+    const tools = $("tools");
+    const y = Math.max(0, window.scrollY);
+    const hero = document.querySelector(".hero");
+    const start = hero.offsetTop + hero.offsetHeight + 20;
+    const dy = y - lastY;
+    if (y <= start || document.activeElement === $("search")) { tools.classList.remove("hide"); lastY = y; }
+    else if (dy > 8) { tools.classList.add("hide"); lastY = y; }
+    else if (dy < -8) { tools.classList.remove("hide"); lastY = y; }
+    tools.classList.toggle("stuck", y > start);
+  }, {passive:true});
+  $("search").addEventListener("focus", () => $("tools").classList.remove("hide"));
+
+  $("search").addEventListener("input", e => { search = e.target.value; render(); });
+  $("openFilter").addEventListener("click", () => { renderFilter(); $("filterDialog").showModal(); });
+  $("filterDialog").addEventListener("close", scrollToResults);
+  $("openCart").addEventListener("click", () => { renderCartDialog(); $("cartDialog").showModal(); });
+  $("sendOrder").addEventListener("click", sendOrder);
+  $("clearCart").addEventListener("click", e => {
+    const b = e.currentTarget;
+    if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = "Emin misiniz? Boşaltmak için tekrar dokunun"; return; }
+    cart = {}; saveCart(); $("cartDialog").close(); products.forEach(refreshCard); renderCartBar();
+  });
+  $("cartDialog").addEventListener("close", () => { delete $("clearCart").dataset.sure; $("clearCart").textContent = "Sepeti boşalt"; });
+
+  async function init() {
+    try {
+      const res = await fetch(`katalog.json?t=${Date.now()}`, {cache:"no-store"});
+      if (!res.ok) throw new Error(res.status);
+      data = await res.json();
+      products = (data.products || []).filter(p => p.price > 0 && p.pack > 0).map(p => ({...p, cats:Array.isArray(p.cats) ? p.cats : [], photos:Array.isArray(p.photos) ? [...new Set(p.photos)] : []}));
+      for (const p of products) { p.traits = traitsOf(p); p.optColors = colorOptions(p); p.optSizes = p.sizeMode === "single" ? sizesOf(p) : []; }
+      // Sadece içinde ürün olan kategoriler görünür.
+      data.categories = [...new Set(products.flatMap(catsOf))].sort((a,b) => catRank(a) - catRank(b) || a.localeCompare(b,"tr"));
+      $("meta").textContent = `${products.length} model · ${fmtDate(data.updatedAt)}`;
+      loadCart();
+      render();
+    } catch (err) {
+      console.error(err);
+      $("list").innerHTML = `<div class="empty">Katalog şu an yüklenemedi. Lütfen biraz sonra tekrar deneyin.</div>`;
+    }
+  }
+  init();
+})();
+</script>
+</body>
+</html>
